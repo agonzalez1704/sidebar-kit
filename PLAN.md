@@ -57,7 +57,7 @@ V1 cierra con la firma pixelfoldstudio.com. Se toman ideas de comportamiento; no
 
 | # | Característica | Origen | Comportamiento y estados | Se acepta cuando |
 |---|---|---|---|---|
-| F13 | Encoger y expandir | Mostrado, V1 0:01.0–0:02.4 | El ancho baja hasta dejar solo íconos, los textos se desvanecen y el contenido ocupa el espacio. **Los íconos no se mueven de lugar.** Desaparecen títulos y contadores. | La posición horizontal de cada ícono cambia 0 px entre ambos estados. |
+| F13 | Encoger y expandir | Mostrado, V1 0:01.0–0:02.4 | El ancho baja hasta dejar solo íconos, los textos se desvanecen y el contenido ocupa el espacio. **Los íconos no se mueven de lugar.** Desaparecen los títulos. Los contadores pasan a la esquina del ícono: en el video desaparecen, pero al probar en un proyecto real se perdían avisos. | La posición horizontal de cada ícono cambia 0 px entre ambos estados. |
 | F14 | Botón para encoger | Mostrado: en el encabezado del contenido (V1 0:13), dentro de la sidebar (V2 0:00) | `SidebarTrigger` se puede colocar en cualquiera de los dos lugares. | Un mismo botón encoge en escritorio y abre el cajón en móvil; su nombre accesible cambia. |
 | F15 | Nada se pierde al encoger | Dicho y mostrado, V1 0:13.2–0:14.5 | Si el activo es un hijo, el fondo activo pasa al ícono del padre. | Al expandir vuelve al hijo, con el submenú como estaba. |
 | F16 | Ayudas en la versión encogida | **Deducido** | Tooltip con nombre y contador. Clic en un padre: expande la barra y abre su submenú. Clic en la lupa: expande y enfoca el buscador. | Todos los destinos siguen siendo accesibles con la barra encogida. |

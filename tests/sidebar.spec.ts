@@ -131,6 +131,20 @@ test("F16 collapsed: tooltip, parent and search expand it", async ({ page }) => 
   await expect(page.locator("html")).not.toHaveAttribute("data-sidebar");
 });
 
+test("F11 collapsed: the count stays, on the icon's corner", async ({ page }) => {
+  await page.goto("/");
+  await trigger(page).click();
+  await settle(page);
+  const badge = row(page, "lists").locator(".sk-badge");
+  await expect(badge).toHaveText("12");
+  await expect(badge).toHaveCSS("opacity", "1");
+  const box = (await badge.boundingBox())!;
+  const cell = (await item(page, "lists").locator(".sk-row").boundingBox())!;
+  expect(box.x).toBeGreaterThan(cell.x + cell.width / 2);
+  expect(box.x + box.width).toBeLessThanOrEqual(cell.x + cell.width);
+  expect(box.y + box.height).toBeLessThan(cell.y + cell.height / 2);
+});
+
 test("F14 the trigger renames itself, also inside the header", async ({ page }) => {
   await page.goto("/?header");
   const inside = bar(page).locator(".sk-trigger");

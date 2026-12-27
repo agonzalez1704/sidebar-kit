@@ -147,8 +147,14 @@
 /* ---------- Collapsed: everything fades, icons stay where they are ---------- */
 [data-sidebar="collapsed"] .sk-desktop {
   width: var(--sk-rail);
-  .sk-label, .sk-title, .sk-kbd, .sk-badge, .sk-chevron, .sk-pin, .sk-action { opacity: 0; transition: opacity 200ms linear, visibility 0s 200ms; }
+  .sk-label, .sk-title, .sk-kbd, .sk-chevron, .sk-pin, .sk-action { opacity: 0; transition: opacity 200ms linear, visibility 0s 200ms; }
   .sk-kbd, .sk-chevron, .sk-pin, .sk-action, .sk-search input { visibility: hidden; }
+  /* Counts stay in sight, on the icon's corner. They fade in once the bar has shrunk. */
+  .sk-badge {
+    position: absolute; top: 0; right: 0; max-width: 100%; margin: 0; padding: 0 4px; overflow: hidden;
+    box-shadow: 0 0 0 1px var(--sk-bg); color: var(--sk-strong); font-size: 10px; font-weight: 600; line-height: 14px; text-overflow: ellipsis;
+    animation: sk-appear 200ms 220ms linear backwards;
+  }
   .sk-search { cursor: pointer; }
   .sk-search-open { visibility: visible; }
   .sk-list { scrollbar-width: none; }
@@ -159,6 +165,8 @@
   .sk-header[data-trigger] .sk-brand { visibility: hidden; }
   .sk-header[data-trigger] .sk-trigger { position: absolute; left: calc(var(--sk-pad) + (var(--sk-cell) - 36px) / 2); }
 }
+
+@keyframes sk-appear { from { opacity: 0; } }
 
 /* ---------- Floating layers ---------- */
 .sk-layer { z-index: 60; }
@@ -197,7 +205,7 @@
 [data-sk-reveal]::view-transition-old(root), [data-sk-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 [data-sk-reveal] :is(.sk, .sk *, .sk-trigger) { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .sk, .sk *, .sk-fold[data-open="true"] > .sk-fold-in, .sk-menu, .sk-tooltip, .sk-backdrop { transition: none !important; }
+  .sk, .sk *, .sk-fold[data-open="true"] > .sk-fold-in, .sk-menu, .sk-tooltip, .sk-backdrop { transition: none !important; animation: none !important; }
 }
 @media (forced-colors: active) {
   .sk-ring { display: none; }
