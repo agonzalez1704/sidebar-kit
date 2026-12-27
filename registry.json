@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "sidebar-kit",
+  "homepage": "https://github.com/agonzalez1704/sidebar-kit",
   "items": [
     {
       "name": "sidebar-kit",

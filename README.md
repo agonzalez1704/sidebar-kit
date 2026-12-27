@@ -2,17 +2,17 @@
 
 Barra lateral reutilizable para aplicaciones React 19: se encoge a íconos, filtra al escribir, fija y renombra en el lugar, funciona con teclado, cambia entre tema claro y oscuro y transforma sus íconos con [morphicons](https://www.morphicons.com/docs). No exige Next.js ni Tailwind, y no incluye marca, rutas, autenticación ni datos de ningún proyecto.
 
-**Estado:** versión 1.0.0 construida y probada en local. Todavía no está en GitHub.
+**Estado:** versión 1.0.0, en un repo privado. Falta probarla en un proyecto real.
 
 ## Instalar
 
-Desde GitHub, cuando el repo exista (cambia `USUARIO`):
+En un proyecto con `components.json`, y con acceso al repo mediante `gh auth login` o `GITHUB_TOKEN`:
 
 ```bash
-npx shadcn@latest add USUARIO/sidebar-kit/sidebar-kit#v1.0.0
+npx shadcn@latest add agonzalez1704/sidebar-kit/sidebar-kit
 ```
 
-Mientras tanto, o si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/` a `components/sidebar-kit/` e instala:
+Si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/` a `components/sidebar-kit/` e instala:
 
 ```bash
 npm install @base-ui/react morphicons lucide
