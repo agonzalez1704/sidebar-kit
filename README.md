@@ -12,6 +12,12 @@ En un proyecto con `components.json`, y con acceso al repo mediante `gh auth log
 npx shadcn@latest add agonzalez1704/sidebar-kit/sidebar-kit
 ```
 
+Eso instala lo último de `main`. Para fijar una versión usa la ruta completa de la etiqueta; la forma corta `#v1.0.0` falla en shadcn 4.24.1:
+
+```bash
+npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.0.0"
+```
+
 Si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/` a `components/sidebar-kit/` e instala:
 
 ```bash
@@ -68,6 +74,49 @@ En el layout, `SidebarScript` evita el parpadeo al recargar encogida y `SidebarT
 ```
 
 Sin Next.js, pasa la ruta actual en `currentPath` y el enlace de tu enrutador en `renderLink`; `SidebarScript` no hace falta. [demo/main.tsx](demo/main.tsx) usa todas las opciones.
+
+## Editar secciones y links
+
+Cada grupo de `groups` es una sección (`title`) y cada fila lleva su link en `href`. Se muestran en el orden de la lista. No cambies el `id` al renombrar: con él se reconoce la fila.
+
+Puedes escribirlos en TypeScript, como arriba, o en un JSON:
+
+```json
+[
+  {
+    "id": "menu",
+    "title": "Menú",
+    "items": [
+      { "id": "home", "label": "Inicio", "href": "/", "icon": "House" },
+      {
+        "id": "settings", "label": "Ajustes", "icon": "Settings",
+        "items": [{ "id": "team", "label": "Equipo", "href": "/ajustes/equipo", "badge": 3 }]
+      }
+    ]
+  }
+]
+```
+
+Un JSON no puede importar íconos, así que se escriben por nombre y un archivo los conecta. Para usar un ícono nuevo, agrégalo a `icons`; si falta, la compilación lo dice:
+
+```ts
+import { House, Settings } from "lucide";
+import type { SidebarGroup } from "@/components/sidebar-kit/sidebar";
+import menu from "./menu.json";
+
+const icons = { House, Settings };
+
+export const groups: SidebarGroup[] = menu.map((group) => ({
+  ...group,
+  items: group.items.map((item) => {
+    const icon = icons[item.icon as keyof typeof icons];
+    if (!icon) throw new Error(`menu.json: falta importar el ícono "${item.icon}" en menu.ts`);
+    return { ...item, icon };
+  }),
+}));
+```
+
+Después, `<Sidebar groups={groups} … />`. Las filas que ejecutan una acción (`onSelect`) van en TypeScript, porque un JSON no guarda funciones.
 
 ## Opciones
 

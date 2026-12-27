@@ -9,7 +9,7 @@
 | Dependencias | `@base-ui/react` (menú, tooltip, diálogo), [`morphicons`](https://www.morphicons.com/docs) (dibuja y transforma los íconos) y `lucide` (datos de los íconos internos). |
 | Estilos | Un archivo CSS propio con variables. No modifica el `globals.css` del proyecto. |
 
-**Construido en local el 26 de diciembre de 2026** con `sidebar-kit`, MIT y registro shadcn, aprobados por el dueño. Faltan GitHub, la etiqueta `v1.0.0` y el primer proyecto real, que requieren su visto bueno (sección 13).
+**Construido en local el 26 de diciembre de 2026** con `sidebar-kit`, MIT y registro shadcn, aprobados por el dueño. Publicado en un repo privado de GitHub con la etiqueta `v1.0.0`. Falta el primer proyecto real, que requiere su visto bueno.
 
 ## 2. Fuentes y cómo leer este plan
 
@@ -376,10 +376,10 @@ sidebar-kit/
 
 La demo sin Next ni Tailwind es también la prueba de que el kit no depende de ellos. Usa datos inventados.
 
-Comando para terceros, cuando el repo exista en GitHub:
+Comando para terceros:
 
 ```bash
-npx shadcn@latest add USUARIO/sidebar-kit/sidebar-kit#v1.0.0
+npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.0.0"
 ```
 
 - **Privado:** el mismo comando, con `gh auth login` o `GITHUB_TOKEN`.
@@ -392,7 +392,7 @@ Probado el 26 de diciembre de 2026 con shadcn 4.24.1, el kit real y la ruta de u
 - En Next, con `next-themes`: sin avisos de hidratación, sin parpadeo al recargar encogida y con el revelado circular.
 - Sin `components.json`, el comando se detiene a preguntar si lo crea. `fiable` y sus copias no lo tienen: ahí conviene copiar a mano.
 
-No se probó la instalación desde GitHub; sale de la documentación oficial.
+La instalación desde GitHub, con el repo privado y `gh auth login`, también se probó: última versión y etiqueta fija.
 
 ## 12. Pruebas y orden de construcción
 
@@ -433,7 +433,7 @@ Crear el repo en GitHub, hacerlo público o publicar la etiqueta requiere un vis
 
 ## 13. Decisiones del dueño
 
-Aprobadas el 26 de diciembre de 2026: nombre, licencia y distribución recomendados. La visibilidad sigue pendiente.
+Aprobadas el 26 de diciembre de 2026: nombre, licencia y distribución recomendados. El repo empezó privado; hacerlo público sigue pendiente.
 
 | Decisión | Recomendación | Alternativas |
 |---|---|---|
