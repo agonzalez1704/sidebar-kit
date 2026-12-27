@@ -180,15 +180,18 @@
 .sk-tooltip:is([data-starting-style], [data-ending-style]) { opacity: 0; }
 
 /* ---------- Drawer ---------- */
-.sk-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.4); transition: opacity 240ms ease-out; }
+.sk-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.4); opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 240ms ease-out; }
 .sk-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
 .sk-mobile {
   --sk-row: 44px;
   position: fixed; inset: 0 auto 0 0; z-index: 51; width: min(300px, 85vw); outline: 0; overflow: hidden;
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
-  transition: translate 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(var(--drawer-swipe-movement-x, 0px)); /* Base UI drags with transform too. */
+  box-shadow: -40px 0 var(--sk-bg); /* Fills the gap when pulled past the edge. */
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.sk-mobile:is([data-starting-style], [data-ending-style]) { translate: -100% 0; }
+:is(.sk-mobile, .sk-backdrop)[data-swiping] { transition: none; }
+.sk-mobile:is([data-starting-style], [data-ending-style]) { transform: translateX(-100%); }
 .sk-mobile input { font-size: 16px; } /* Smaller makes iOS zoom in. */
 .sk-mobile .sk-trigger { width: 44px; height: 44px; }
 .sk-mobile .sk-when-desktop { display: none; }

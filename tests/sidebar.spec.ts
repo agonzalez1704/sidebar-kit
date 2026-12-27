@@ -358,6 +358,74 @@ test("reduced motion: nothing animates", async ({ page }) => {
   expect((await bar(page).boundingBox())!.width).toBe(65);
 });
 
+const openDrawer = async (page: Page) => {
+  await page.goto("/");
+  await trigger(page).click();
+  await settle(page);
+  return page.getByRole("dialog", { name: "Mi aplicación" });
+};
+
+test("mobile: dragging the drawer left closes it; a short drag brings it back", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  const drawer = await openDrawer(page);
+  const title = (await drawer.locator(".sk-title").first().boundingBox())!;
+  const drag = async (dx: number) => {
+    await page.mouse.move(200, title.y + 4);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) {
+      await page.mouse.move(200 + (dx * i) / 8, title.y + 4);
+      await page.waitForTimeout(30);
+    }
+  };
+  await drag(60);
+  expect((await drawer.boundingBox())!.x).toBeLessThan(40); // What the drawer's shadow fills.
+  await page.mouse.up();
+  await settle(page);
+  await drag(-24);
+  expect((await drawer.boundingBox())!.x).toBeLessThan(0);
+  await page.waitForTimeout(300); // Held still: not a flick.
+  await page.mouse.up();
+  await settle(page);
+  expect((await drawer.boundingBox())!.x).toBe(0);
+  await drag(-190);
+  await page.mouse.up();
+  await expect(drawer).toHaveCount(0);
+  await expect(trigger(page)).toBeFocused();
+});
+
+test("mobile: a finger closes the drawer from a link, and still scrolls and taps", async ({ browser, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium can send real touches.");
+  const context = await browser.newContext({ viewport: { width: 375, height: 420 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  const swipe = async (from: [number, number], to: [number, number], steps = 8) => {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from[0], y: from[1] }] });
+    for (let i = 1; i <= steps; i++) {
+      const at = (k: 0 | 1) => from[k] + ((to[k] - from[k]) * i) / steps;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: at(0), y: at(1) }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  };
+  let drawer = await openDrawer(page);
+  const people = (await drawer.getByRole("link", { name: "Personas" }).boundingBox())!;
+  const y = people.y + people.height / 2;
+  await swipe([150, y], [150, y - 150]);
+  await expect.poll(() => drawer.locator("nav").evaluate((el) => el.scrollTop)).toBeGreaterThan(50);
+  await expect(drawer).toBeVisible();
+  drawer = await openDrawer(page); // A list still gliding would keep the next touch.
+  await swipe([220, y], [30, y]);
+  await expect(drawer).toHaveCount(0);
+  await expect(page.locator("main header")).not.toContainText("/personas");
+  drawer = await openDrawer(page);
+  await swipe([200, y], [80, y], 2); // Under half the drawer, but quick.
+  await expect(drawer).toHaveCount(0);
+  drawer = await openDrawer(page);
+  await drawer.getByRole("link", { name: "Personas" }).tap();
+  await expect(page.locator("main header")).toContainText("/personas");
+  await context.close();
+});
+
 test("mobile: drawer opens, traps focus, closes, and ignores the collapsed state", async ({ page }) => {
   await page.goto("/");
   await trigger(page).click(); // Collapsed on desktop.

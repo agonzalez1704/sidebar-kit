@@ -5,7 +5,7 @@ import {
   useEffect, useId, useLayoutEffect, useMemo, useOptimistic, useRef, useState, useSyncExternalStore, useTransition,
 } from "react";
 import { flushSync } from "react-dom";
-import { Dialog } from "@base-ui/react/dialog";
+import { Drawer } from "@base-ui/react/drawer";
 import { Menu as Popover } from "@base-ui/react/menu";
 import { Tooltip } from "@base-ui/react/tooltip";
 import {
@@ -262,22 +262,24 @@ export function Sidebar(props: SidebarProps) {
       <aside className="sk sk-desktop" aria-label={props.brand.name}>
         <SidebarBody {...shared} mobile={false} collapsed={collapsed} inputRef={desktopInput} />
       </aside>
-      <Dialog.Root open={drawer} onOpenChange={setMobileOpen}>
-        <Dialog.Portal>
-          <Dialog.Backdrop className="sk-backdrop" />
-          <Dialog.Popup
-            className="sk sk-mobile"
-            initialFocus={() => {
-              const wanted = openOnSearch.current;
-              openOnSearch.current = false;
-              return wanted ? mobileInput.current : true;
-            }}
-          >
-            <Dialog.Title className="sk-sr">{props.brand.name}</Dialog.Title>
-            <SidebarBody {...shared} mobile collapsed={false} inputRef={mobileInput} />
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+      <Drawer.Root open={drawer} onOpenChange={setMobileOpen} swipeDirection="left">
+        <Drawer.Portal>
+          <Drawer.Backdrop className="sk-backdrop" />
+          <Drawer.Viewport>
+            <Drawer.Popup
+              className="sk sk-mobile"
+              initialFocus={() => {
+                const wanted = openOnSearch.current;
+                openOnSearch.current = false;
+                return wanted ? mobileInput.current : true;
+              }}
+            >
+              <Drawer.Title className="sk-sr">{props.brand.name}</Drawer.Title>
+              <SidebarBody {...shared} mobile collapsed={false} inputRef={mobileInput} />
+            </Drawer.Popup>
+          </Drawer.Viewport>
+        </Drawer.Portal>
+      </Drawer.Root>
     </Tooltip.Provider>
   );
 }

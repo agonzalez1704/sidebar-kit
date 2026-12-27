@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.0 (27 de diciembre de 2026)
+
+- El cajón móvil se cierra deslizándolo a la izquierda.
+
 ## 1.0.1 (26 de diciembre de 2026)
 
 - Encogida, los contadores siguen visibles en la esquina del ícono. Antes solo aparecían en el tooltip.

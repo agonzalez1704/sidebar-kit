@@ -209,7 +209,7 @@ Solo ↑, ↓ y Enter aparecen en el video; lo demás es deducido.
 ## 8. Versión móvil (deducida)
 
 - Por debajo de 768 px la barra se oculta y `SidebarTrigger` abre un cajón desde la izquierda, de `min(300px, 85vw)`.
-- El cajón es un diálogo de Base UI: atrapa el foco, bloquea el desplazamiento del fondo, cierra con Escape o tocando fuera y devuelve el foco al botón.
+- El cajón es un diálogo de Base UI: atrapa el foco, bloquea el desplazamiento del fondo, cierra con Escape, tocando fuera o deslizándolo a la izquierda, y devuelve el foco al botón.
 - Siempre expandido, aunque en escritorio esté encogida. Se cierra al navegar.
 - Filas de 44 px, "…" siempre visible y campos de 16 px para que iOS no haga zoom.
 - Respeta `env(safe-area-inset-*)`.

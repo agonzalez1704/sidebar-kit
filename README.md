@@ -12,10 +12,10 @@ En un proyecto con `components.json`, y con acceso al repo mediante `gh auth log
 npx shadcn@latest add agonzalez1704/sidebar-kit/sidebar-kit
 ```
 
-Eso instala lo último de `main`. Para fijar una versión usa la ruta completa de la etiqueta; la forma corta `#v1.0.1` falla en shadcn 4.24.1:
+Eso instala lo último de `main`. Para fijar una versión usa la ruta completa de la etiqueta; la forma corta `#v1.1.0` falla en shadcn 4.24.1:
 
 ```bash
-npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.0.1"
+npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.1.0"
 ```
 
 Si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/` a `components/sidebar-kit/` e instala:
