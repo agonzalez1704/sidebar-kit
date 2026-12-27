@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sidebar-kit",
+  "items": [
+    {
+      "name": "sidebar-kit",
+      "type": "registry:block",
+      "title": "Sidebar Kit",
+      "description": "Collapsible, searchable, editable sidebar with morphing icons. No Tailwind or framework required.",
+      "dependencies": ["@base-ui/react@^1.7.0", "morphicons@^2.0.2", "lucide@^1.96.0"],
+      "files": [
+        { "path": "registry/sidebar-kit/sidebar.tsx", "type": "registry:component", "target": "@components/sidebar-kit/sidebar.tsx" },
+        { "path": "registry/sidebar-kit/sidebar-logic.ts", "type": "registry:component", "target": "@components/sidebar-kit/sidebar-logic.ts" },
+        { "path": "registry/sidebar-kit/sidebar.css", "type": "registry:file", "target": "@components/sidebar-kit/sidebar.css" }
+      ]
+    }
+  ]
+}
