@@ -126,6 +126,7 @@ Después, `<Sidebar groups={groups} … />`. Las filas que ejecutan una acción 
 | `brand`, `workspaces`, `onWorkspaceChange` | Encabezado; con `workspaces` se vuelve selector. |
 | `headerTrigger` | Pone también el botón de encoger dentro del encabezado. |
 | `search` | `"mod+k"` (por defecto), `"/"`, `"sin-atajo"` o `false`. |
+| `onSearch` | La fila de búsqueda y su atajo llaman a esta función en vez de filtrar el menú: sirve para abrir tu propia paleta. Es el mismo botón con la barra encogida y en el cajón, que se cierra solo. |
 | `onPin`, `onRename`, `onDelete` | Acciones del menú "…" en filas con `editable: true`. Aparecen solo las que pases. Fijar y renombrar se ven al instante y se revierten si la promesa falla. **`onDelete` se llama sin confirmar: la confirmación es de tu app.** |
 | `theme`, `onThemeChange` | Control claro/oscuro. Compatible con `next-themes`. |
 | `footer`, `footerCollapsed` | Contenido fijo inferior, abierta y encogida. |
