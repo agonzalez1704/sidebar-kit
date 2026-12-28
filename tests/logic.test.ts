@@ -1,20 +1,35 @@
 import { expect, test } from "bun:test";
 import {
-  applyChange, filterItems, findActive, findParent, nextIndex, orderPinned, type SidebarGroup,
+  applyChange,
+  filterItems,
+  findActive,
+  findParent,
+  nextIndex,
+  orderPinned,
+  type SidebarGroup,
 } from "../registry/sidebar-kit/sidebar-logic.ts";
 
 const icon = "M0 0h24";
 const groups: SidebarGroup[] = [
-  { id: "g", items: [
-    { id: "home", label: "Inicio", href: "/", icon },
-    { id: "admin", label: "Admin", href: "/admin", icon },
-    { id: "orders", label: "Pedidos", href: "/admin/pedidos", icon },
-    { id: "sales", label: "Ventas", href: "/ventas", icon },
-    { id: "config", label: "Configuración", href: "/config", icon, items: [
-      { id: "mail", label: "Correo", href: "/config/correo" },
-      { id: "off", label: "Correo viejo", href: "/config/viejo", disabled: true },
-    ] },
-  ] },
+  {
+    id: "g",
+    items: [
+      { id: "home", label: "Inicio", href: "/", icon },
+      { id: "admin", label: "Admin", href: "/admin", icon },
+      { id: "orders", label: "Pedidos", href: "/admin/pedidos", icon },
+      { id: "sales", label: "Ventas", href: "/ventas", icon },
+      {
+        id: "config",
+        label: "Configuración",
+        href: "/config",
+        icon,
+        items: [
+          { id: "mail", label: "Correo", href: "/config/correo" },
+          { id: "off", label: "Correo viejo", href: "/config/viejo", disabled: true },
+        ],
+      },
+    ],
+  },
 ];
 
 test("active: longest match at a segment boundary", () => {

@@ -7,7 +7,10 @@ test("server HTML is the same for any saved theme, so hydration never breaks", (
   const html = (theme: "light" | "dark") =>
     renderToString(
       createElement(Sidebar, {
-        theme, onThemeChange() {}, currentPath: "/", brand: { name: "App", logo: "A" },
+        theme,
+        onThemeChange() {},
+        currentPath: "/",
+        brand: { name: "App", logo: "A" },
         groups: [{ id: "g", items: [{ id: "home", label: "Inicio", href: "/", icon: "M4 12h16" }] }],
       }),
     );

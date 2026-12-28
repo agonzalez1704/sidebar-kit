@@ -49,7 +49,12 @@ export function findParent(groups: SidebarGroup[], id: string | undefined): stri
   return groups.flatMap((g) => g.items).find((item) => item.items?.some((child) => child.id === id))?.id;
 }
 
-const fold = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+const fold = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
 
 export type SidebarFilter = { visible: Set<string>; open: Set<string>; first?: string; count: number };
 

@@ -2,20 +2,50 @@
 
 import "./sidebar.css";
 import {
-  useEffect, useId, useLayoutEffect, useMemo, useOptimistic, useRef, useState, useSyncExternalStore, useTransition,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useOptimistic,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  useTransition,
 } from "react";
 import { flushSync } from "react-dom";
 import { Drawer } from "@base-ui/react/drawer";
 import { Menu as Popover } from "@base-ui/react/menu";
 import { Tooltip } from "@base-ui/react/tooltip";
 import {
-  ChevronDown, ChevronsUpDown, ChevronUp, Ellipsis, Menu, Moon, PanelLeftClose, PanelLeftOpen, Pencil, Pin, PinOff,
-  Search, Sun, Trash2, X,
+  ChevronDown,
+  ChevronsUpDown,
+  ChevronUp,
+  Ellipsis,
+  Menu,
+  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Pencil,
+  Pin,
+  PinOff,
+  Search,
+  Sun,
+  Trash2,
+  X,
 } from "lucide";
 import { MorphIcon } from "morphicons/react";
 import {
-  applyChange, filterItems, findActive, findParent, nextIndex, orderPinned,
-  type SidebarChange, type SidebarGroup, type SidebarIcon, type SidebarItem, type SidebarParent,
+  applyChange,
+  filterItems,
+  findActive,
+  findParent,
+  nextIndex,
+  orderPinned,
+  type SidebarChange,
+  type SidebarGroup,
+  type SidebarIcon,
+  type SidebarItem,
+  type SidebarParent,
 } from "./sidebar-logic";
 
 export type { SidebarGroup, SidebarIcon, SidebarItem, SidebarParent } from "./sidebar-logic";
@@ -98,7 +128,12 @@ function setMobileOpen(open: boolean) {
 }
 
 const useCollapsed = () => useSyncExternalStore(subscribe, isCollapsed, () => false);
-const useMobileOpen = () => useSyncExternalStore(subscribe, () => mobileOpen, () => false);
+const useMobileOpen = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => mobileOpen,
+    () => false,
+  );
 
 const RESTORE = `try{if(localStorage.getItem("${STORAGE_KEY}")==="collapsed")document.documentElement.dataset.sidebar="collapsed"}catch(e){}`;
 
@@ -230,7 +265,9 @@ export function Sidebar(props: SidebarProps) {
   useEffect(() => {
     if (search !== "mod+k" && search !== "/") return;
     const onKeyDown = (event: KeyboardEvent) => {
-      const typing = (event.target as Element).closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])");
+      const typing = (event.target as Element).closest?.(
+        "input, textarea, select, [contenteditable]:not([contenteditable=false])",
+      );
       const hit =
         search === "/"
           ? event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !typing
@@ -290,9 +327,28 @@ export function Sidebar(props: SidebarProps) {
 }
 
 function SidebarBody({
-  groups, currentPath, renderLink = (props) => <a {...props} />, brand, workspaces, onWorkspaceChange, headerTrigger,
-  search, onSearch, onPin, onRename, onDelete, theme, onThemeChange, footer, footerCollapsed, text, mobile, collapsed,
-  inputRef, status, save,
+  groups,
+  currentPath,
+  renderLink = (props) => <a {...props} />,
+  brand,
+  workspaces,
+  onWorkspaceChange,
+  headerTrigger,
+  search,
+  onSearch,
+  onPin,
+  onRename,
+  onDelete,
+  theme,
+  onThemeChange,
+  footer,
+  footerCollapsed,
+  text,
+  mobile,
+  collapsed,
+  inputRef,
+  status,
+  save,
 }: BodyProps) {
   const uid = useId();
   const list = useRef<HTMLElement>(null);
@@ -334,7 +390,9 @@ function SidebarBody({
   /* Pinning: remember where every row was, then let them travel from there. */
   const before = useRef<Map<string, number>>(null);
   const items = () => [...(list.current?.querySelectorAll<HTMLElement>("[data-sk-item]") ?? [])];
-  const order = JSON.stringify(groups.map((g) => orderPinned(g.items).map((i) => [i.id, i.items && orderPinned(i.items).map((c) => c.id)])));
+  const order = JSON.stringify(
+    groups.map((g) => orderPinned(g.items).map((i) => [i.id, i.items && orderPinned(i.items).map((c) => c.id)])),
+  );
   useLayoutEffect(() => {
     const tops = before.current;
     before.current = null;
@@ -342,7 +400,11 @@ function SidebarBody({
     for (const item of items()) {
       const top = tops.get(item.dataset.skItem!);
       const y = top === undefined ? 0 : top - item.offsetTop;
-      if (y) item.animate({ transform: [`translateY(${y}px)`, "none"] }, { duration: 240, easing: "cubic-bezier(.4,0,.2,1)" });
+      if (y)
+        item.animate(
+          { transform: [`translateY(${y}px)`, "none"] },
+          { duration: 240, easing: "cubic-bezier(.4,0,.2,1)" },
+        );
     }
   }, [order]);
 
@@ -442,25 +504,28 @@ function SidebarBody({
       <button {...props} type="button" onClick={onClick} aria-expanded={children && open} />
     );
 
-    const actions = item.editable && !disabled && [
-      onPin && {
-        icon: item.pinned ? PinOff : Pin,
-        label: item.pinned ? text.unpin : text.pin,
-        run: () => {
-          before.current = new Map(items().map((el) => [el.dataset.skItem!, el.offsetTop]));
-          save({ id, pinned: !item.pinned }, () => onPin(id, !item.pinned));
+    const actions =
+      item.editable &&
+      !disabled &&
+      [
+        onPin && {
+          icon: item.pinned ? PinOff : Pin,
+          label: item.pinned ? text.unpin : text.pin,
+          run: () => {
+            before.current = new Map(items().map((el) => [el.dataset.skItem!, el.offsetTop]));
+            save({ id, pinned: !item.pinned }, () => onPin(id, !item.pinned));
+          },
         },
-      },
-      onRename && {
-        icon: Pencil,
-        label: text.rename,
-        run: () => {
-          startedRename.current = true;
-          setRenaming(id);
+        onRename && {
+          icon: Pencil,
+          label: text.rename,
+          run: () => {
+            startedRename.current = true;
+            setRenaming(id);
+          },
         },
-      },
-      onDelete && { icon: Trash2, label: text.delete, danger: true, run: () => remove(id) },
-    ].filter((action) => !!action);
+        onDelete && { icon: Trash2, label: text.delete, danger: true, run: () => remove(id) },
+      ].filter((action) => !!action);
 
     return (
       <li key={id} className="sk-fold" data-sk-item={id} {...fold(!filter || filter.visible.has(id))}>
@@ -477,7 +542,11 @@ function SidebarBody({
             {editing ? (
               <span className="sk-link">
                 {icon}
-                <RenameField label={`${text.rename} ${label}`} value={label} onDone={(value, key) => finishRename(item, value, key)} />
+                <RenameField
+                  label={`${text.rename} ${label}`}
+                  value={label}
+                  onDone={(value, key) => finishRename(item, value, key)}
+                />
               </span>
             ) : (
               <Tooltip.Root disabled={!collapsed}>
@@ -498,7 +567,13 @@ function SidebarBody({
               </span>
             )}
             {children && href && !disabled && (
-              <button type="button" className="sk-action" aria-label={`${text.submenu} ${label}`} aria-expanded={open} onClick={() => toggle(id)}>
+              <button
+                type="button"
+                className="sk-action"
+                aria-label={`${text.submenu} ${label}`}
+                aria-expanded={open}
+                onClick={() => toggle(id)}
+              >
                 {chevron}
               </button>
             )}
@@ -518,7 +593,12 @@ function SidebarBody({
                       }}
                     >
                       {actions.map((action) => (
-                        <Popover.Item key={action.label} className="sk-menu-item" data-danger={"danger" in action || undefined} onClick={action.run}>
+                        <Popover.Item
+                          key={action.label}
+                          className="sk-menu-item"
+                          data-danger={"danger" in action || undefined}
+                          onClick={action.run}
+                        >
                           <Icon icon={action.icon} />
                           {action.label}
                         </Popover.Item>
@@ -532,7 +612,9 @@ function SidebarBody({
           {children && (
             <div className="sk-fold" {...fold(open)}>
               <div className="sk-fold-in">
-                <ul className="sk-sub" aria-label={label}>{children.map((child) => renderRow(child, top))}</ul>
+                <ul className="sk-sub" aria-label={label}>
+                  {children.map((child) => renderRow(child, top))}
+                </ul>
               </div>
             </div>
           )}
@@ -559,13 +641,19 @@ function SidebarBody({
             <Popover.Trigger className="sk-brand">
               {brandContent}
               <span className="sk-sr">{text.workspace}</span>
-              <span className="sk-chevron"><Icon icon={ChevronsUpDown} /></span>
+              <span className="sk-chevron">
+                <Icon icon={ChevronsUpDown} />
+              </span>
             </Popover.Trigger>
             <Popover.Portal>
               <Popover.Positioner side="bottom" align="start" sideOffset={4} className="sk-layer">
                 <Popover.Popup className="sk-menu">
                   {workspaces.map((workspace) => (
-                    <Popover.Item key={workspace.id} className="sk-menu-item" onClick={() => onWorkspaceChange?.(workspace.id)}>
+                    <Popover.Item
+                      key={workspace.id}
+                      className="sk-menu-item"
+                      onClick={() => onWorkspaceChange?.(workspace.id)}
+                    >
                       {workspace.logo}
                       {workspace.name}
                     </Popover.Item>
@@ -592,7 +680,9 @@ function SidebarBody({
               onSearch();
             }}
           >
-            <span className="sk-icon"><Icon icon={Search} /></span>
+            <span className="sk-icon">
+              <Icon icon={Search} />
+            </span>
             <span className="sk-label">{text.search}</span>
             {search !== "sin-atajo" && !mobile && <Shortcut keys={search} />}
           </Tooltip.Trigger>
@@ -605,7 +695,9 @@ function SidebarBody({
       )}
       {search && !onSearch && (
         <div className="sk-search" onClick={() => inputRef.current?.focus()}>
-          <span className="sk-icon"><Icon icon={Search} /></span>
+          <span className="sk-icon">
+            <Icon icon={Search} />
+          </span>
           <input
             ref={inputRef}
             type="text"
@@ -649,25 +741,53 @@ function SidebarBody({
         onBlur={() => setFocused(undefined)}
       >
         {groups.map((group) => (
-          <div key={group.id} className="sk-fold sk-group" {...fold(!filter || group.items.some((item) => filter.visible.has(item.id)))}>
+          <div
+            key={group.id}
+            className="sk-fold sk-group"
+            {...fold(!filter || group.items.some((item) => filter.visible.has(item.id)))}
+          >
             <div className="sk-fold-in">
               {group.divider && <div className="sk-divider" />}
-              {group.title && <div className="sk-title" id={`${uid}-${group.id}`}>{group.title}</div>}
-              <ul aria-labelledby={group.title && `${uid}-${group.id}`}>{orderPinned(group.items).map((item) => renderRow(item))}</ul>
+              {group.title && (
+                <div className="sk-title" id={`${uid}-${group.id}`}>
+                  {group.title}
+                </div>
+              )}
+              <ul aria-labelledby={group.title && `${uid}-${group.id}`}>
+                {orderPinned(group.items).map((item) => renderRow(item))}
+              </ul>
             </div>
           </div>
         ))}
         {filter?.count === 0 && <p className="sk-empty">{text.noResults}</p>}
       </nav>
 
-      {footer && <div className="sk-footer" data-expanded>{footer}</div>}
-      {footerCollapsed && !mobile && <div className="sk-footer" data-collapsed>{footerCollapsed}</div>}
-      <div className="sk-sr" role="status">{status || (filter && (filter.count ? `${filter.count} ${text.results}` : text.noResults))}</div>
+      {footer && (
+        <div className="sk-footer" data-expanded>
+          {footer}
+        </div>
+      )}
+      {footerCollapsed && !mobile && (
+        <div className="sk-footer" data-collapsed>
+          {footerCollapsed}
+        </div>
+      )}
+      <div className="sk-sr" role="status">
+        {status || (filter && (filter.count ? `${filter.count} ${text.results}` : text.noResults))}
+      </div>
     </>
   );
 }
 
-function RenameField({ label, value, onDone }: { label: string; value: string; onDone: (value: string | null, byKey: boolean) => void }) {
+function RenameField({
+  label,
+  value,
+  onDone,
+}: {
+  label: string;
+  value: string;
+  onDone: (value: string | null, byKey: boolean) => void;
+}) {
   const ref = useRef<HTMLInputElement>(null);
   const done = useRef(false);
   useLayoutEffect(() => {
@@ -703,13 +823,29 @@ const isApple = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
 function Shortcut({ keys }: { keys: "mod+k" | "/" }) {
   const apple = useSyncExternalStore(never, isApple, () => true);
-  return <kbd className="sk-kbd" aria-hidden>{keys === "/" ? "/" : apple ? "⌘K" : "Ctrl K"}</kbd>;
+  return (
+    <kbd className="sk-kbd" aria-hidden>
+      {keys === "/" ? "/" : apple ? "⌘K" : "Ctrl K"}
+    </kbd>
+  );
 }
 
-function ThemeControl({ theme: current, onChange, text }: { theme: "light" | "dark"; onChange: (theme: "light" | "dark") => void; text: SidebarLabels }) {
+function ThemeControl({
+  theme: current,
+  onChange,
+  text,
+}: {
+  theme: "light" | "dark";
+  onChange: (theme: "light" | "dark") => void;
+  text: SidebarLabels;
+}) {
   const from = useRef<DOMRect>(null);
   // The server can't know a theme saved in the browser: mark none until hydrated.
-  const theme = useSyncExternalStore(never, () => current, () => undefined);
+  const theme = useSyncExternalStore(
+    never,
+    () => current,
+    () => undefined,
+  );
 
   const change = (next: "light" | "dark", event: React.MouseEvent) => {
     if (next === theme) return;
@@ -746,7 +882,12 @@ function ThemeControl({ theme: current, onChange, text }: { theme: "light" | "da
           </button>
         ))}
       </div>
-      <button type="button" className="sk-theme-single" aria-label={`${text.theme}: ${text[other]}`} onClick={(event) => change(other, event)}>
+      <button
+        type="button"
+        className="sk-theme-single"
+        aria-label={`${text.theme}: ${text[other]}`}
+        onClick={(event) => change(other, event)}
+      >
         <Icon icon={theme === "dark" ? Moon : Sun} />
       </button>
     </div>

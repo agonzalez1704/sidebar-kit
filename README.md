@@ -151,11 +151,16 @@ En el layout, `SidebarScript` evita el parpadeo al recargar encogida y `SidebarT
 
 ```tsx
 <html lang="es" suppressHydrationWarning>
-  <head><SidebarScript /></head>
+  <head>
+    <SidebarScript />
+  </head>
   <body>
     <div style={{ display: "flex" }}>
       <AppSidebar />
-      <main><SidebarTrigger />{children}</main>
+      <main>
+        <SidebarTrigger />
+        {children}
+      </main>
     </div>
   </body>
 </html>
@@ -177,7 +182,9 @@ Puedes escribirlos en TypeScript, como arriba, o en un JSON:
     "items": [
       { "id": "home", "label": "Inicio", "href": "/", "icon": "House" },
       {
-        "id": "settings", "label": "Ajustes", "icon": "Settings",
+        "id": "settings",
+        "label": "Ajustes",
+        "icon": "Settings",
         "items": [{ "id": "team", "label": "Equipo", "href": "/ajustes/equipo", "badge": 3 }]
       }
     ]
@@ -208,17 +215,17 @@ Después, `<Sidebar groups={groups} … />`. Las filas que ejecutan una acción 
 
 ## Opciones
 
-| Propiedad | Para qué |
-|---|---|
-| `groups` | Grupos y filas. El ícono es obligatorio en el primer nivel; hay un nivel de submenú (`items`). Una fila sin `href` y con `onSelect` es un botón. |
-| `brand`, `workspaces`, `onWorkspaceChange` | Encabezado; con `workspaces` se vuelve selector. |
-| `headerTrigger` | Pone también el botón de encoger dentro del encabezado. |
-| `search` | `"mod+k"` (por defecto), `"/"`, `"sin-atajo"` o `false`. |
-| `onSearch` | La fila de búsqueda y su atajo llaman a esta función en vez de filtrar el menú: sirve para abrir tu propia paleta. Es el mismo botón con la barra encogida y en el cajón, que se cierra solo. |
-| `onPin`, `onRename`, `onDelete` | Acciones del menú "…" en filas con `editable: true`. Aparecen solo las que pases. Fijar y renombrar se ven al instante y se revierten si la promesa falla. **`onDelete` se llama sin confirmar: la confirmación es de tu app.** |
-| `theme`, `onThemeChange` | Control claro/oscuro. Compatible con `next-themes`. |
-| `footer`, `footerCollapsed` | Contenido fijo inferior, abierta y encogida. |
-| `labels` | Todos los textos; por defecto en español. |
+| Propiedad                                  | Para qué                                                                                                                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `groups`                                   | Grupos y filas. El ícono es obligatorio en el primer nivel; hay un nivel de submenú (`items`). Una fila sin `href` y con `onSelect` es un botón.                                                                                |
+| `brand`, `workspaces`, `onWorkspaceChange` | Encabezado; con `workspaces` se vuelve selector.                                                                                                                                                                                |
+| `headerTrigger`                            | Pone también el botón de encoger dentro del encabezado.                                                                                                                                                                         |
+| `search`                                   | `"mod+k"` (por defecto), `"/"`, `"sin-atajo"` o `false`.                                                                                                                                                                        |
+| `onSearch`                                 | La fila de búsqueda y su atajo llaman a esta función en vez de filtrar el menú: sirve para abrir tu propia paleta. Es el mismo botón con la barra encogida y en el cajón, que se cierra solo.                                   |
+| `onPin`, `onRename`, `onDelete`            | Acciones del menú "…" en filas con `editable: true`. Aparecen solo las que pases. Fijar y renombrar se ven al instante y se revierten si la promesa falla. **`onDelete` se llama sin confirmar: la confirmación es de tu app.** |
+| `theme`, `onThemeChange`                   | Control claro/oscuro. Compatible con `next-themes`.                                                                                                                                                                             |
+| `footer`, `footerCollapsed`                | Contenido fijo inferior, abierta y encogida.                                                                                                                                                                                    |
+| `labels`                                   | Todos los textos; por defecto en español.                                                                                                                                                                                       |
 
 **Íconos:** se importan de `lucide`, no de `lucide-react`. Otras colecciones se convierten con `svgToIcon`, de `morphicons/adapters`.
 
@@ -228,15 +235,23 @@ Redefine las variables `--sk-*` en tu CSS; la lista está al inicio de [sidebar.
 
 ```css
 /* Activo en bloque sólido; suma --sk-radius: 999px para forma de píldora. */
-:root { --sk-active: #171717; --sk-text-active: #fff; }
+:root {
+  --sk-active: #171717;
+  --sk-text-active: #fff;
+}
 ```
 
 ## Desarrollar
 
+Necesitas pnpm y Bun 1.5 o posterior; `bun lint` no existe en versiones anteriores.
+
 ```bash
 pnpm install
 pnpm dev
-pnpm test
+bun test              # pruebas de lógica y de servidor
+bun check             # tipos
+bun lint
+bun fmt               # con --check solo revisa
 pnpm exec playwright install
 pnpm test:browser
 ```
