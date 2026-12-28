@@ -1,5 +1,9 @@
 # Cambios
 
+## Sin publicar
+
+- Las pruebas unitarias, los tipos, el lint y el formato ahora usan Bun 1.5. El componente se comporta igual; sus archivos solo cambian de formato.
+
 ## 1.2.0 (27 de diciembre de 2026)
 
 - `onSearch`: la fila de búsqueda y su atajo pueden abrir la búsqueda de tu app en vez de filtrar el menú.

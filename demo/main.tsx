@@ -2,7 +2,19 @@ import "./demo.css";
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Bell, ChartColumn, CircleHelp, FileText, Folder, FolderOpen, FolderPlus, House, List, Mail, Settings, Sparkles, Users,
+  Bell,
+  ChartColumn,
+  CircleHelp,
+  FileText,
+  Folder,
+  FolderOpen,
+  FolderPlus,
+  House,
+  List,
+  Mail,
+  Settings,
+  Sparkles,
+  Users,
 } from "lucide";
 import { Sidebar, SidebarTrigger, type SidebarGroup } from "../registry/sidebar-kit/sidebar";
 
@@ -46,7 +58,9 @@ function App() {
         { id: "lists", label: "Listas", href: "/listas", icon: List, badge: 12 },
         { id: "email", label: "Email", href: "/email", icon: Mail, badge: 0 },
         {
-          id: "engines", label: "Motores", icon: Sparkles,
+          id: "engines",
+          label: "Motores",
+          icon: Sparkles,
           items: [
             { id: "one", label: "Primero", href: "/motores/primero" },
             { id: "two", label: "Segundo", href: "/motores/segundo" },
@@ -54,7 +68,10 @@ function App() {
           ],
         },
         {
-          id: "reports", label: "Reportes", href: "/reportes", icon: ChartColumn,
+          id: "reports",
+          label: "Reportes",
+          href: "/reportes",
+          icon: ChartColumn,
           items: [{ id: "monthly", label: "Mensual", href: "/reportes/mensual" }],
         },
         { id: "soon", label: "Avisos", href: "/avisos", icon: Bell, disabled: true },
@@ -65,9 +82,17 @@ function App() {
       title: "Carpetas",
       divider: true,
       items: [
-        ...folders.map((f) => ({ ...f, href: `/carpetas/${f.id}`, icon: Folder, activeIcon: FolderOpen, editable: true })),
+        ...folders.map((f) => ({
+          ...f,
+          href: `/carpetas/${f.id}`,
+          icon: Folder,
+          activeIcon: FolderOpen,
+          editable: true,
+        })),
         {
-          id: "create", label: "Crear carpeta", icon: FolderPlus,
+          id: "create",
+          label: "Crear carpeta",
+          icon: FolderPlus,
           onSelect: () => setFolders((list) => [...list, { id: `f${Date.now()}`, label: "Carpeta nueva" }]),
         },
       ],
@@ -79,7 +104,14 @@ function App() {
         { id: "guide", label: "Guía", href: "/guia", icon: FileText },
         { id: "support", label: "Soporte", href: "/soporte", icon: CircleHelp },
         { id: "config", label: "Configuración", href: "/configuracion", icon: Settings },
-        ...(flags.has("many") ? Array.from({ length: 60 }, (_, i) => ({ id: `m${i}`, label: `Fila ${i}`, href: `/fila/${i}`, icon: FileText })) : []),
+        ...(flags.has("many")
+          ? Array.from({ length: 60 }, (_, i) => ({
+              id: `m${i}`,
+              label: `Fila ${i}`,
+              href: `/fila/${i}`,
+              icon: FileText,
+            }))
+          : []),
       ],
     },
   ];
@@ -101,8 +133,19 @@ function App() {
             }}
           />
         )}
-        brand={{ name: "Mi aplicación", subtitle: plain ? undefined : "Equipo de prueba", logo: <span className="logo">M</span> }}
-        workspaces={plain ? undefined : [{ id: "a", name: "Equipo de prueba" }, { id: "b", name: "Otro equipo" }]}
+        brand={{
+          name: "Mi aplicación",
+          subtitle: plain ? undefined : "Equipo de prueba",
+          logo: <span className="logo">M</span>,
+        }}
+        workspaces={
+          plain
+            ? undefined
+            : [
+                { id: "a", name: "Equipo de prueba" },
+                { id: "b", name: "Otro equipo" },
+              ]
+        }
         headerTrigger={flags.has("header")}
         search={flags.has("slash") ? "/" : "mod+k"}
         onSearch={flags.has("palette") ? () => palette.current?.open || palette.current?.showModal() : undefined}
@@ -114,8 +157,18 @@ function App() {
           document.documentElement.classList.toggle("dark", next === "dark");
           setTheme(next);
         }}
-        footer={plain ? undefined : <div className="user"><span className="avatar">AB</span>Ana Bravo</div>}
-        footerCollapsed={<div className="user"><span className="avatar">AB</span></div>}
+        footer={
+          plain ? undefined : (
+            <div className="user">
+              <span className="avatar">AB</span>Ana Bravo
+            </div>
+          )
+        }
+        footerCollapsed={
+          <div className="user">
+            <span className="avatar">AB</span>
+          </div>
+        }
       />
       <main>
         <header>
@@ -127,9 +180,15 @@ function App() {
           <label htmlFor="note">Nota</label> <input id="note" />
         </p>
       </main>
-      <dialog ref={palette} aria-label="Buscar en la app"><input aria-label="Qué buscas" /></dialog>
+      <dialog ref={palette} aria-label="Buscar en la app">
+        <input aria-label="Qué buscas" />
+      </dialog>
     </div>
   );
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

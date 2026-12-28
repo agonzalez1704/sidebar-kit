@@ -1,0 +1,6 @@
+[test]
+# Playwright runs the *.spec.ts files.
+pathIgnorePatterns = ["**/*.spec.ts"]
+
+[fmt]
+printWidth = 120

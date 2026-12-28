@@ -31,7 +31,9 @@ const menuFor = async (page: Page, id: string) => {
 
 test("F01 header: with and without workspaces", async ({ page }) => {
   await page.goto("/");
-  await bar(page).getByRole("button", { name: /Mi aplicación/ }).click();
+  await bar(page)
+    .getByRole("button", { name: /Mi aplicación/ })
+    .click();
   await expect(page.getByRole("menuitem", { name: "Otro equipo" })).toBeVisible();
   await page.goto("/?plain");
   await expect(bar(page).locator(".sk-brand")).toHaveJSProperty("tagName", "DIV");
@@ -165,7 +167,11 @@ test("F17 the choice survives a reload, and blocked storage is harmless", async 
   await expect(page.locator("html")).toHaveAttribute("data-sidebar", "collapsed");
   expect((await bar(page).boundingBox())!.width).toBe(65);
   await page.addInitScript(() => {
-    Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } });
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new Error("blocked");
+      },
+    });
   });
   await page.reload();
   await trigger(page).click();
@@ -250,7 +256,10 @@ test("mobile: onSearch closes the drawer, by tap and by shortcut", async ({ page
 
 test("F20 F21 pin by keyboard, then unpin back to place", async ({ page }) => {
   await page.goto("/");
-  const order = () => bar(page).locator('[data-sk-item^="f"]').evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.skItem).join());
+  const order = () =>
+    bar(page)
+      .locator('[data-sk-item^="f"]')
+      .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.skItem).join());
   const more = item(page, "f3").locator(".sk-more");
   await more.focus();
   await page.keyboard.press("Enter");
@@ -280,7 +289,9 @@ test("F22 rename in place: Enter saves, Escape and empty cancel, blur saves", as
   await start();
   await page.waitForTimeout(250); // The closing menu must not steal focus.
   await expect(field).toBeFocused();
-  expect(await field.evaluate((el: HTMLInputElement) => el.value.slice(el.selectionStart!, el.selectionEnd!))).toBe("Creadores");
+  expect(await field.evaluate((el: HTMLInputElement) => el.value.slice(el.selectionStart!, el.selectionEnd!))).toBe(
+    "Creadores",
+  );
   await page.keyboard.type("Nuevo");
   await page.keyboard.press("Enter");
   await expect(row(page, "f2")).toHaveText("Nuevo");
