@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.0 (27 de diciembre de 2026)
+
+- `onSearch`: la fila de búsqueda y su atajo pueden abrir la búsqueda de tu app en vez de filtrar el menú.
+
 ## 1.1.0 (27 de diciembre de 2026)
 
 - El cajón móvil se cierra deslizándolo a la izquierda.

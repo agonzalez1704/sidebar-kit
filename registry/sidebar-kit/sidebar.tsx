@@ -55,6 +55,8 @@ export type SidebarProps = {
   /** Puts the collapse button in the sidebar's own header. */
   headerTrigger?: boolean;
   search?: "mod+k" | "/" | "sin-atajo" | false;
+  /** The search row and its shortcut call this instead of filtering the menu. */
+  onSearch?: () => void;
   onPin?: (id: string, pinned: boolean) => void | Promise<void>;
   onRename?: (id: string, label: string) => void | Promise<void>;
   /** The kit deletes nothing: confirm, delete, and send the new groups. */
@@ -202,7 +204,7 @@ type BodyProps = SidebarProps & {
 };
 
 export function Sidebar(props: SidebarProps) {
-  const { search = "mod+k" } = props;
+  const { search = "mod+k", onSearch } = props;
   const text = { ...LABELS, ...props.labels };
   const collapsed = useCollapsed();
   const drawer = useMobileOpen();
@@ -235,7 +237,10 @@ export function Sidebar(props: SidebarProps) {
           : event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;
       if (!hit || event.defaultPrevented) return;
       event.preventDefault();
-      if (isShown(desktopSidebar())) {
+      if (onSearch) {
+        setMobileOpen(false);
+        onSearch();
+      } else if (isShown(desktopSidebar())) {
         setCollapsed(false);
         desktopInput.current?.focus();
       } else if (mobileOpen) {
@@ -247,7 +252,7 @@ export function Sidebar(props: SidebarProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [search]);
+  }, [search, onSearch]);
 
   useEffect(() => {
     if (!drawer) return;
@@ -286,8 +291,8 @@ export function Sidebar(props: SidebarProps) {
 
 function SidebarBody({
   groups, currentPath, renderLink = (props) => <a {...props} />, brand, workspaces, onWorkspaceChange, headerTrigger,
-  search, onPin, onRename, onDelete, theme, onThemeChange, footer, footerCollapsed, text, mobile, collapsed, inputRef,
-  status, save,
+  search, onSearch, onPin, onRename, onDelete, theme, onThemeChange, footer, footerCollapsed, text, mobile, collapsed,
+  inputRef, status, save,
 }: BodyProps) {
   const uid = useId();
   const list = useRef<HTMLElement>(null);
@@ -308,6 +313,7 @@ function SidebarBody({
     if (activeParent) setOpened(new Set(opened).add(activeParent));
   }
 
+  const searchKeys = search === "mod+k" ? "Meta+K Control+K" : search === "/" ? "/" : undefined;
   const filter = useMemo(() => filterItems(groups, query), [groups, query]);
   const isOpen = (id: string) => !collapsed && (opened.has(id) || !!filter?.open.has(id));
   // A hidden child lends the highlight to its parent: nothing gets lost.
@@ -574,7 +580,30 @@ function SidebarBody({
         {(headerTrigger || mobile) && <SidebarTrigger labels={text} />}
       </div>
 
-      {search && (
+      {search && onSearch && (
+        <Tooltip.Root disabled={!collapsed}>
+          <Tooltip.Trigger
+            className="sk-search"
+            aria-label={text.search}
+            aria-haspopup="dialog"
+            aria-keyshortcuts={searchKeys}
+            onClick={() => {
+              setMobileOpen(false);
+              onSearch();
+            }}
+          >
+            <span className="sk-icon"><Icon icon={Search} /></span>
+            <span className="sk-label">{text.search}</span>
+            {search !== "sin-atajo" && !mobile && <Shortcut keys={search} />}
+          </Tooltip.Trigger>
+          <Tooltip.Portal>
+            <Tooltip.Positioner side="right" sideOffset={12} className="sk-layer">
+              <Tooltip.Popup className="sk-tooltip">{text.search}</Tooltip.Popup>
+            </Tooltip.Positioner>
+          </Tooltip.Portal>
+        </Tooltip.Root>
+      )}
+      {search && !onSearch && (
         <div className="sk-search" onClick={() => inputRef.current?.focus()}>
           <span className="sk-icon"><Icon icon={Search} /></span>
           <input
@@ -582,7 +611,7 @@ function SidebarBody({
             type="text"
             role="searchbox"
             aria-label={text.search}
-            aria-keyshortcuts={search === "mod+k" ? "Meta+K Control+K" : search === "/" ? "/" : undefined}
+            aria-keyshortcuts={searchKeys}
             placeholder={text.search}
             autoComplete="off"
             spellCheck={false}

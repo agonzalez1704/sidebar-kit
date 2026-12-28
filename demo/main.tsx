@@ -1,12 +1,12 @@
 import "./demo.css";
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Bell, ChartColumn, CircleHelp, FileText, Folder, FolderOpen, FolderPlus, House, List, Mail, Settings, Sparkles, Users,
 } from "lucide";
 import { Sidebar, SidebarTrigger, type SidebarGroup } from "../registry/sidebar-kit/sidebar";
 
-// ?fail rejects every change, ?slash uses "/", ?header moves the trigger, ?plain drops the extras, ?many adds rows.
+// ?fail rejects every change, ?slash uses "/", ?palette searches in a dialog, ?header moves the trigger, ?plain drops the extras, ?many adds rows.
 const flags = new URLSearchParams(location.search);
 document.documentElement.dataset.look = flags.get("look") ?? "";
 
@@ -21,6 +21,8 @@ function App() {
     { id: "f2", label: "Creadores" },
     { id: "f3", label: "Favoritos del equipo" },
   ]);
+
+  const palette = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const onPop = () => setPath(location.pathname);
@@ -103,6 +105,7 @@ function App() {
         workspaces={plain ? undefined : [{ id: "a", name: "Equipo de prueba" }, { id: "b", name: "Otro equipo" }]}
         headerTrigger={flags.has("header")}
         search={flags.has("slash") ? "/" : "mod+k"}
+        onSearch={flags.has("palette") ? () => palette.current?.open || palette.current?.showModal() : undefined}
         onPin={(id, pinned) => change((list) => list.map((f) => (f.id === id ? { ...f, pinned } : f)))}
         onRename={(id, label) => change((list) => list.map((f) => (f.id === id ? { ...f, label } : f)))}
         onDelete={(id) => change((list) => list.filter((f) => f.id !== id))}
@@ -124,6 +127,7 @@ function App() {
           <label htmlFor="note">Nota</label> <input id="note" />
         </p>
       </main>
+      <dialog ref={palette} aria-label="Buscar en la app"><input aria-label="Qué buscas" /></dialog>
     </div>
   );
 }

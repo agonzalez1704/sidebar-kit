@@ -255,6 +255,7 @@ type SidebarProps = {
   headerTrigger?: boolean;       // botón de encoger también en el encabezado
 
   search?: "mod+k" | "/" | "sin-atajo" | false;   // por defecto "mod+k"
+  onSearch?: () => void;                          // abre la búsqueda de la app en vez de filtrar
 
   onPin?: (id: string, pinned: boolean) => void | Promise<void>;
   onRename?: (id: string, label: string) => void | Promise<void>;

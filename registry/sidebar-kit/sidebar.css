@@ -71,6 +71,7 @@
   position: relative; display: flex; align-items: center; flex: none; height: var(--sk-row); margin: 0 var(--sk-pad) 8px;
   overflow: hidden; border-radius: var(--sk-radius); background: var(--sk-field); color: var(--sk-title); cursor: text;
 }
+button.sk-search { margin: 0 var(--sk-pad) 8px; background: var(--sk-field); color: var(--sk-title); }
 .sk-search:has(input:focus) { box-shadow: inset 0 0 0 2px var(--sk-ring); }
 .sk-search input { flex: 1; min-width: 0; height: 100%; padding-inline-end: 8px; outline: 2px solid transparent; outline-offset: -2px; color: var(--sk-strong); }
 .sk-search input::placeholder { color: var(--sk-title); opacity: 1; }

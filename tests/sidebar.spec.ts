@@ -208,6 +208,46 @@ test("F19 slash is ignored while typing elsewhere", async ({ page }) => {
   await expect(search(page)).toHaveValue("");
 });
 
+test("onSearch: the row and the shortcut call the app, and the menu stays whole", async ({ page }) => {
+  await page.goto("/?palette");
+  const palette = page.getByRole("dialog", { name: "Buscar en la app" });
+  const button = bar(page).getByRole("button", { name: "Buscar" });
+  await expect(search(page)).toHaveCount(0);
+  await button.click();
+  await expect(palette.getByRole("textbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(palette).toBeHidden();
+
+  await trigger(page).click();
+  await settle(page);
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(palette).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-sidebar", "collapsed");
+  await page.keyboard.press("Escape");
+  await button.click();
+  await expect(palette).toBeVisible();
+});
+
+test("mobile: onSearch closes the drawer, by tap and by shortcut", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/?palette");
+  const palette = page.getByRole("dialog", { name: "Buscar en la app" });
+  const drawer = page.locator(".sk-mobile");
+  for (const open of [
+    () => drawer.getByRole("button", { name: "Buscar" }).click(),
+    () => page.keyboard.press("ControlOrMeta+k"),
+  ]) {
+    await trigger(page).click();
+    await expect(drawer).toBeVisible();
+    await settle(page);
+    await open();
+    await expect(drawer).toHaveCount(0);
+    await expect(palette.getByRole("textbox")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(palette).toBeHidden();
+  }
+});
+
 test("F20 F21 pin by keyboard, then unpin back to place", async ({ page }) => {
   await page.goto("/");
   const order = () => bar(page).locator('[data-sk-item^="f"]').evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.skItem).join());
