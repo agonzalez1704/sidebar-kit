@@ -2,7 +2,7 @@
 
 Barra lateral reutilizable para aplicaciones React 19: se encoge a íconos, filtra al escribir, fija y renombra en el lugar, funciona con teclado, cambia entre tema claro y oscuro y transforma sus íconos con [morphicons](https://www.morphicons.com/docs). No exige Next.js ni Tailwind, y no incluye marca, rutas, autenticación ni datos de ningún proyecto.
 
-**Estado:** versión 1.2.0, en un repo privado y en uso en un proyecto real.
+**Estado:** versión 1.2.0, en uso en un proyecto real.
 
 ## Integrar
 
@@ -22,7 +22,6 @@ Integra sidebar-kit en este proyecto como su barra lateral.
 
 2. Instala el componente:
    npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.2.0"
-   - El repo es privado: necesita `gh auth login` o GITHUB_TOKEN. Si no hay acceso, detente y dímelo. No me pidas pegar el token en el chat.
    - Usa la ruta completa de la etiqueta; "#v1.2.0" falla.
    - Si no hay components.json, no inicialices shadcn: clona esa etiqueta en una carpeta temporal, copia los tres archivos de registry/sidebar-kit/ a components/sidebar-kit/ e instala @base-ui/react, morphicons y lucide con el gestor del proyecto.
 
@@ -64,7 +63,6 @@ Integra sidebar-kit en este proyecto como su barra lateral.
 
 2. Instala el componente:
    npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.2.0"
-   - El repo es privado: necesita `gh auth login` o GITHUB_TOKEN. Si no hay acceso, detente y dímelo. No me pidas pegar el token en el chat.
    - Usa la ruta completa de la etiqueta; "#v1.2.0" falla.
    - Si no hay components.json, no inicialices shadcn: clona esa etiqueta en una carpeta temporal, copia los tres archivos de registry/sidebar-kit/ a components/sidebar-kit/ e instala @base-ui/react, morphicons y lucide con el gestor del proyecto.
 
@@ -96,7 +94,7 @@ No hagas commit ni push. Al terminar, dime qué archivos cambiaste, qué comprob
 
 #### Instalar
 
-En un proyecto con `components.json`, y con acceso al repo mediante `gh auth login` o `GITHUB_TOKEN`:
+En un proyecto con `components.json`:
 
 ```bash
 npx shadcn@latest add agonzalez1704/sidebar-kit/sidebar-kit
