@@ -2,9 +2,99 @@
 
 Barra lateral reutilizable para aplicaciones React 19: se encoge a íconos, filtra al escribir, fija y renombra en el lugar, funciona con teclado, cambia entre tema claro y oscuro y transforma sus íconos con [morphicons](https://www.morphicons.com/docs). No exige Next.js ni Tailwind, y no incluye marca, rutas, autenticación ni datos de ningún proyecto.
 
-**Estado:** versión 1.0.0, en un repo privado. Falta probarla en un proyecto real.
+**Estado:** versión 1.2.0, en un repo privado y en uso en un proyecto real.
 
-## Instalar
+## Integrar
+
+Elige una opción: [Claude](#claude), [Codex](#codex) o [Manual](#manual). Con Claude o Codex, abre las instrucciones, cópialas con el botón del bloque y pégalas.
+
+### Claude
+
+Pégalo en Claude Code, abierto en la carpeta de tu proyecto.
+
+<details>
+<summary><strong>Ver instrucciones para Claude</strong></summary>
+
+```text
+Integra sidebar-kit en este proyecto como su barra lateral.
+
+1. Lee CLAUDE.md, si existe, y revisa el proyecto antes de editar: framework, enrutador, layout, gestor de paquetes, tema claro/oscuro, sesión y la navegación actual.
+
+2. Instala el componente:
+   npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.2.0"
+   - El repo es privado: necesita `gh auth login` o GITHUB_TOKEN. Si no hay acceso, detente y dímelo. No me pidas pegar el token en el chat.
+   - Usa la ruta completa de la etiqueta; "#v1.2.0" falla.
+   - Si no hay components.json, no inicialices shadcn: clona esa etiqueta en una carpeta temporal, copia los tres archivos de registry/sidebar-kit/ a components/sidebar-kit/ e instala @base-ui/react, morphicons y lucide con el gestor del proyecto.
+
+3. Lee SidebarProps en sidebar.tsx y los tipos de sidebar-logic.ts. No inventes propiedades ni edites esos archivos: la configuración va en un componente propio.
+
+4. Crea ese componente (en Next.js, con "use client"):
+   - Pasa groups, currentPath, renderLink con el enlace del enrutador, y brand.
+   - Usa solo rutas que ya existan. Conserva permisos, contadores, usuario y cierre de sesión de la navegación actual.
+   - Cada fila de primer nivel necesita un ícono de "lucide", no de "lucide-react". Hay un solo nivel de submenú.
+   - Si la app ya tiene tema claro/oscuro, conecta theme y onThemeChange.
+   - Si ya tiene una búsqueda o paleta propia, ábrela con onSearch y quita su atajo ⌘K anterior para que no se dispare dos veces. Si no, omite onSearch.
+
+5. Conecta el layout:
+   - La barra y el contenido van en un contenedor flex, con <main> en flex: 1 y min-width: 0.
+   - Deja siempre un SidebarTrigger visible fuera de la barra en móvil (menos de 768 px): abre el cajón.
+   - En Next.js, pon <SidebarScript /> en <head> y suppressHydrationWarning en <html>.
+   - Quita la barra anterior solo cuando la nueva funcione.
+
+6. Ajusta colores y medidas con las variables --sk-* en el CSS del proyecto. El oscuro se activa con .dark o [data-theme="dark"].
+
+7. Comprueba tipos, lint, pruebas y compilación. Si puedes abrir un navegador, revisa: ruta activa, encoger y recargar, búsqueda, teclado, cajón móvil y ambos temas.
+
+No hagas commit ni push. Al terminar, dime qué archivos cambiaste, qué comprobaste y qué quedó sin probar.
+```
+
+</details>
+
+### Codex
+
+Pégalo en Codex, abierto en la carpeta de tu proyecto.
+
+<details>
+<summary><strong>Ver instrucciones para Codex</strong></summary>
+
+```text
+Integra sidebar-kit en este proyecto como su barra lateral.
+
+1. Lee AGENTS.md, si existe, y revisa el proyecto antes de editar: framework, enrutador, layout, gestor de paquetes, tema claro/oscuro, sesión y la navegación actual.
+
+2. Instala el componente:
+   npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.2.0"
+   - El repo es privado: necesita `gh auth login` o GITHUB_TOKEN. Si no hay acceso, detente y dímelo. No me pidas pegar el token en el chat.
+   - Usa la ruta completa de la etiqueta; "#v1.2.0" falla.
+   - Si no hay components.json, no inicialices shadcn: clona esa etiqueta en una carpeta temporal, copia los tres archivos de registry/sidebar-kit/ a components/sidebar-kit/ e instala @base-ui/react, morphicons y lucide con el gestor del proyecto.
+
+3. Lee SidebarProps en sidebar.tsx y los tipos de sidebar-logic.ts. No inventes propiedades ni edites esos archivos: la configuración va en un componente propio.
+
+4. Crea ese componente (en Next.js, con "use client"):
+   - Pasa groups, currentPath, renderLink con el enlace del enrutador, y brand.
+   - Usa solo rutas que ya existan. Conserva permisos, contadores, usuario y cierre de sesión de la navegación actual.
+   - Cada fila de primer nivel necesita un ícono de "lucide", no de "lucide-react". Hay un solo nivel de submenú.
+   - Si la app ya tiene tema claro/oscuro, conecta theme y onThemeChange.
+   - Si ya tiene una búsqueda o paleta propia, ábrela con onSearch y quita su atajo ⌘K anterior para que no se dispare dos veces. Si no, omite onSearch.
+
+5. Conecta el layout:
+   - La barra y el contenido van en un contenedor flex, con <main> en flex: 1 y min-width: 0.
+   - Deja siempre un SidebarTrigger visible fuera de la barra en móvil (menos de 768 px): abre el cajón.
+   - En Next.js, pon <SidebarScript /> en <head> y suppressHydrationWarning en <html>.
+   - Quita la barra anterior solo cuando la nueva funcione.
+
+6. Ajusta colores y medidas con las variables --sk-* en el CSS del proyecto. El oscuro se activa con .dark o [data-theme="dark"].
+
+7. Comprueba tipos, lint, pruebas y compilación. Si puedes abrir un navegador, revisa: ruta activa, encoger y recargar, búsqueda, teclado, cajón móvil y ambos temas.
+
+No hagas commit ni push. Al terminar, dime qué archivos cambiaste, qué comprobaste y qué quedó sin probar.
+```
+
+</details>
+
+### Manual
+
+#### Instalar
 
 En un proyecto con `components.json`, y con acceso al repo mediante `gh auth login` o `GITHUB_TOKEN`:
 
@@ -12,10 +102,10 @@ En un proyecto con `components.json`, y con acceso al repo mediante `gh auth log
 npx shadcn@latest add agonzalez1704/sidebar-kit/sidebar-kit
 ```
 
-Eso instala lo último de `main`. Para fijar una versión usa la ruta completa de la etiqueta; la forma corta `#v1.1.0` falla en shadcn 4.24.1:
+Eso instala lo último de `main`. Para fijar una versión usa la ruta completa de la etiqueta; la forma corta `#v1.2.0` falla en shadcn 4.24.1:
 
 ```bash
-npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.1.0"
+npx shadcn@latest add "agonzalez1704/sidebar-kit/sidebar-kit#refs/tags/v1.2.0"
 ```
 
 Si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/` a `components/sidebar-kit/` e instala:
@@ -24,7 +114,7 @@ Si el proyecto no usa shadcn, copia los tres archivos de `registry/sidebar-kit/`
 npm install @base-ui/react morphicons lucide
 ```
 
-## Usar en Next.js
+#### Usar en Next.js
 
 Un archivo cliente propio de cada proyecto conecta el enrutador:
 
